@@ -23,6 +23,11 @@ jobs:
 
       - name: Run tests
         run: npm test
+      - name: Use a secret
+        run: echo "The secret has ${#GREETING} characters"
+        env:
+          GREETING: ${{ secrets.GREETING }}
+
 
   deploy:
     needs: test
